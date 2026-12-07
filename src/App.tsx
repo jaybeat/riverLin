@@ -5,6 +5,7 @@ import Hero from './components/Hero'
 import Research from './components/Research'
 import Projects from './components/Projects'
 import Writings from './components/Writings'
+import Practice from './components/Practice'
 import Footer from './components/Footer'
 import './home.css'
 
@@ -24,12 +25,13 @@ function HomePage() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
     >
-      {/* 单栏连续阅读：身份、研究、项目、文章、关于 */}
+      {/* 单栏连续阅读：身份、研究、项目、文章、AI 实践项目，页尾是引用署名 */}
       <main className="home">
         <Hero />
         <Research />
         <Projects />
         <Writings />
+        <Practice />
         <Footer />
       </main>
     </motion.div>

@@ -235,9 +235,12 @@ export function ProjectCard({ project }: { project: Project }) {
 export function ProjectScrollRow({
   title,
   items,
+  sectionTitle = false,
 }: {
   title: string
   items: Project[]
+  /** 标题按首页区块标题（.home-title）的样子画，这一行自己就是一个区块时用 */
+  sectionTitle?: boolean
 }) {
   const rowRef = useRef<HTMLDivElement | null>(null)
   const [canLeft, setCanLeft] = useState(false)
@@ -274,8 +277,8 @@ export function ProjectScrollRow({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    width: '32px',
-    height: '32px',
+    width: sectionTitle ? '26px' : '32px',
+    height: sectionTitle ? '26px' : '32px',
     borderRadius: '50%',
     border: '1px solid var(--border)',
     background: 'var(--bg-primary)',
@@ -286,33 +289,40 @@ export function ProjectScrollRow({
   })
 
   return (
-    <div style={{ marginTop: '36px' }}>
+    <div style={{ marginTop: sectionTitle ? 0 : '36px' }}>
       <style>{`.hscroll::-webkit-scrollbar{height:0}`}</style>
       <div
+        className={sectionTitle ? 'home-title' : undefined}
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: '12px',
-          marginBottom: '16px',
+          marginBottom: sectionTitle ? '20px' : '16px',
         }}
       >
         <h3
-          style={{
-            fontFamily: 'var(--font-heading)',
-            fontSize: '19px',
-            fontWeight: 600,
-            color: 'var(--text-primary)',
-            display: 'flex',
-            alignItems: 'baseline',
-            gap: '8px',
-          }}
+          style={
+            sectionTitle
+              ? // 字号、字重、字距都跟外层的 .home-title 走
+                { font: 'inherit', letterSpacing: 'inherit', display: 'flex', alignItems: 'baseline', gap: '8px' }
+              : {
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '19px',
+                  fontWeight: 600,
+                  color: 'var(--text-primary)',
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  gap: '8px',
+                }
+          }
         >
           {title}
           <span
             style={{
               fontFamily: 'var(--font-mono)',
               fontSize: '12px',
+              letterSpacing: 0,
               color: 'var(--text-muted)',
               fontWeight: 400,
             }}

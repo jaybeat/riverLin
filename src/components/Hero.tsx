@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 /*
- * 首页开头：我是谁、只探索哪一件事，外加一行链接（页内三个区块、我的经历、公众号、邮箱）。
+ * 首页开头：我是谁、探索哪一件事，外加一行链接（页内四个区块、我的经历、公众号、邮箱）。
  * 不占满一屏，后面紧接着“研究”。
  */
 
@@ -16,12 +16,13 @@ export default function Hero() {
       <p className="home-en">RiverLin</p>
       <p className="home-roles">AI 产品经理 · 用系统科学研究学习</p>
       <p className="home-one">
-        我只探索一件事：人怎样构建对知识的理解，以及怎样据此做 AI 学习产品。
+        我探索一件事：人怎样构建对知识的理解，以及怎样据此做 AI 学习产品。
       </p>
       <nav className="home-links" aria-label="页内导航和外部链接">
         <a href="#research">研究</a>
         <a href="#projects">项目</a>
         <a href="#writings">文章</a>
+        <a href="#practice">AI 实践</a>
         <Link to="/about">我的经历</Link>
         <a href={WECHAT} target="_blank" rel="noopener noreferrer">
           公众号
