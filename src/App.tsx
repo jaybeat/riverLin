@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Research from './components/Research'
 import Projects from './components/Projects'
 import Writings from './components/Writings'
 import Footer from './components/Footer'
@@ -12,6 +13,7 @@ import SideToc from './components/SideToc'
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'))
 const ArticleDetail = lazy(() => import('./components/ArticleDetail'))
 const About = lazy(() => import('./components/About'))
+const Understanding = lazy(() => import('./components/Understanding'))
 
 function HomePage() {
   return (
@@ -25,6 +27,7 @@ function HomePage() {
       <Navbar />
       <SideToc />
       <Hero />
+      <Research />
       <Projects />
       <Writings />
       <Footer />
@@ -40,6 +43,7 @@ function AnimatedRoutes() {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
+          <Route path="/understanding" element={<Understanding />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
           <Route path="/article/:id" element={<ArticleDetail />} />
         </Routes>

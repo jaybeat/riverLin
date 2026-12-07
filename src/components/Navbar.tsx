@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
 const navItems = [
+  { label: '研究', href: '#research' },
   { label: '文章', href: '#writings' },
   { label: '项目', href: '#projects' },
 ]

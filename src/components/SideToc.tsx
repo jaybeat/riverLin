@@ -2,15 +2,16 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 const tocItems = [
+  { id: 'research', label: '怎样构建理解' },
   { id: 'product', label: 'AI Agent 产品' },
   { id: 'course', label: 'AI Agent 课程设计' },
   { id: 'writings', label: '快速学习的系统方法' },
 ]
 
-/** 左侧固定目录，跳转到首页三个模块；窄屏（放不下侧栏）自动隐藏 */
+/** 左侧固定目录，跳转到首页四个模块；窄屏（放不下侧栏）自动隐藏 */
 export default function SideToc() {
   const [wide, setWide] = useState(false)
-  const [active, setActive] = useState<string>('product')
+  const [active, setActive] = useState<string>('research')
 
   // 仅在足够宽的视口显示，避免压到 720px 主列
   useEffect(() => {

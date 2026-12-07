@@ -1,0 +1,85 @@
+/*
+ * 概念地图的排布和动效。取自 cmap 仓库的 web/src/styles.css（首页一节），颜色换成本站的变量。
+ * 图本身的颜色、字体、尺寸由组件从 DEFAULT_SHEET 取，这里不管。
+ */
+:root {
+  /* 图里“亮点”的颜色，页面上唯一的强调色 */
+  --cmap-accent: #e4572e;
+}
+
+/* 一张图：画在一张白纸上。焦点问题白底粗体黑框，放在图的上方 */
+.welcome-map {
+  margin: 0 auto; max-width: 880px; padding: 28px 28px 22px;
+  border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 1px 3px rgba(60, 50, 30, .06);
+}
+.welcome-focus { display: inline-block; padding: 5px 12px; border-style: solid; font-size: 16px; font-weight: 700; line-height: 1.5; }
+.welcome-map svg { display: block; width: 100%; height: auto; margin-top: 18px; overflow: visible; }
+.welcome-sentence { min-height: 1.6em; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: clamp(15px, 2vw, 18px); }
+.welcome-sentence b { font-weight: 700; }
+.welcome-sentence-phrase { margin: 0 .6em; }
+/* 图下的出处说明（PropMap 的 caption） */
+.welcome-map-note { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--text-secondary); letter-spacing: .5px; }
+/* 图外面的一行提示 */
+.welcome-hint { margin: 10px 0 0; font-size: 12px; color: var(--text-muted); letter-spacing: 1px; text-align: center; }
+
+/* 先淡入概念和连词，再按命题的顺序一段段画出连线，最后补上箭头 */
+.wm-box { opacity: 0; animation: wm-fade .6s ease forwards; animation-delay: var(--d); transition: opacity .25s; }
+.wm-seg line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wm-draw .45s ease-out forwards; animation-delay: var(--d); }
+.wm-seg .wm-arrow { opacity: 0; animation: wm-fade .2s ease forwards; animation-delay: calc(var(--d) + .4s); }
+.wm-seg { transition: opacity .25s; }
+/* 用 !important 压过淡入动画的终值；不能停掉动画，否则移开鼠标时会从头再淡入一次 */
+.wm-seg.dim, .wm-box.dim { opacity: .2 !important; }
+.wm-hits polyline { fill: none; stroke: transparent; stroke-width: 20; stroke-linejoin: round; pointer-events: stroke; cursor: pointer; }
+@keyframes wm-draw { to { stroke-dashoffset: 0; } }
+@keyframes wm-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .wm-box, .wm-seg line, .wm-seg .wm-arrow { animation: none; opacity: 1; stroke-dashoffset: 0; }
+}
+
+/* 层次：很淡的分隔线和图左侧竖排的层名 */
+.wm-bands line { stroke: #e4ded3; stroke-width: 1; stroke-dasharray: 4 4; }
+.wm-bands text { fill: #a29b8f; letter-spacing: 3px; }
+
+/* 引导语右边的三层金字塔：不是概念地图，所以不用概念地图的框 */
+.welcome-layers { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 48px; align-items: center; }
+.welcome-pyramid { display: block; width: 312px; max-width: 100%; height: auto; }
+.welcome-pyramid .tier { fill: #fff; stroke: #cdc6b8; stroke-width: 1; }
+.welcome-pyramid .name { font-family: var(--font-heading); font-size: 15px; fill: var(--text-primary); letter-spacing: 1px; }
+.welcome-pyramid .note { font-size: 13px; fill: var(--text-secondary); }
+/* 右边从上到下的箭头：少而核心的，生成量大而琐碎的 */
+.welcome-pyramid .flow { stroke: var(--cmap-accent); stroke-width: 1.5; }
+.welcome-pyramid .flow-head { fill: var(--cmap-accent); }
+.welcome-pyramid .gen { font-family: var(--font-heading); font-size: 15px; font-weight: 700; fill: var(--cmap-accent); letter-spacing: 2px; }
+
+/* 四个要素 */
+.welcome-parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.welcome-part { padding: 26px 22px 24px; border-left: 1px solid var(--border); }
+.welcome-part:first-child { border-left: none; padding-left: 0; }
+.welcome-part h3 { margin: 16px 0 8px; font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--text-primary); }
+.welcome-part p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
+.welcome-glyph { display: block; height: 88px; width: auto; max-width: 100%; }
+
+/* 首页正文栏只有 720px，图放进去字会偏小：屏幕够宽时让图比正文栏宽一些。
+   1280px 以下左边有固定的侧边目录，不往外扩，免得压到它 */
+@media (min-width: 1280px) {
+  .cmap-breakout { margin-left: -80px; margin-right: -80px; }
+}
+
+@media (max-width: 560px) {
+  /* 节点多的图手机上不缩小，左右滑着看 */
+  .cmap-dense .welcome-map { overflow-x: auto; }
+  .cmap-dense .welcome-map svg { min-width: 640px; }
+}
+@media (max-width: 760px) {
+  .welcome-map { padding: 18px 12px 16px; }
+  .welcome-focus { font-size: 14px; }
+  .welcome-layers { grid-template-columns: 1fr; gap: 24px; }
+  .welcome-parts { grid-template-columns: repeat(2, 1fr); }
+  .welcome-part:nth-child(odd) { border-left: none; padding-left: 0; }
+  .welcome-part:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+@media (max-width: 440px) {
+  .welcome-parts { grid-template-columns: 1fr; }
+  .welcome-part { border-left: none; padding-left: 0; }
+  .welcome-part + .welcome-part { border-top: 1px solid var(--border); }
+}
