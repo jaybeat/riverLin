@@ -155,6 +155,17 @@ export const projects: Project[] = [
     core: true,
     cover: '/images/cmap/cover.webp',
   },
+  {
+    id: 'layers',
+    title: '系统分解图',
+    description:
+      '把一件实物一层一层拆开看：从它所在的大系统一直拆到零件和材料，每一层都看整体功能、内部结构、运行规律。现有手表和洗手池下水器两个主题。',
+    tags: ['实物系统', '逐层分解', '交互图解'],
+    href: 'https://layers.riverlin.me',
+    category: 'deconstruction',
+    core: true,
+    cover: '/images/layers/cover.webp',
+  },
   // ---------- AI 实践项目 ----------
   {
     id: 'exam-grader',

@@ -4,7 +4,7 @@ import { ProjectCard, ProjectScrollRow } from './ProjectCards'
 
 /*
  * 首页的“项目”：
- * - 主线项目（core）：按“怎样构建对知识的理解”这套方法做的产品，两列卡片直接展示。
+ * - 主线项目（core）：按“怎样构建对知识的理解”这套方法做的产品，卡片直接展示（宽屏三列）。
  * - AI 实践项目：其余的项目排成一行横向滚动的卡片，重点项目（spotlight）在最前；点卡片进详情页。
  * - 学生项目和 AI Agent 课程在 /course，这里只留一行入口。
  */
@@ -21,7 +21,7 @@ export default function Projects() {
     <section id="projects" className="home-section">
       <h2 className="home-title">项目</h2>
       <p className="home-lead">
-        按这套方法做的两个产品。下一步，把课程做成关卡地图加 AI 老师的学习产品。
+        按这套方法做的三个产品。下一步，把课程做成关卡地图加 AI 老师的学习产品。
       </p>
       <div className="home-cards">
         {coreProjects.map((project) => (
