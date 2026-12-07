@@ -59,12 +59,6 @@
 .welcome-part p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
 .welcome-glyph { display: block; height: 88px; width: auto; max-width: 100%; }
 
-/* 首页正文栏只有 720px，图放进去字会偏小：屏幕够宽时让图比正文栏宽一些。
-   1280px 以下左边有固定的侧边目录，不往外扩，免得压到它 */
-@media (min-width: 1280px) {
-  .cmap-breakout { margin-left: -80px; margin-right: -80px; }
-}
-
 @media (max-width: 560px) {
   /* 节点多的图手机上不缩小，左右滑着看 */
   .cmap-dense .welcome-map { overflow-x: auto; }

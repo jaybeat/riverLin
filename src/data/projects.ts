@@ -114,7 +114,9 @@ export interface Project {
   href: string
   category: ProjectCategory
   featured?: boolean
-  /** 标记为首页大图「重点项目」，渲染为 spotlight（而非卡片墙） */
+  /** 主线项目：围绕“知识的理解”做的产品，首页「项目」里直接展示 */
+  core?: boolean
+  /** 重点项目：在首页「AI 实践项目」卡片行里排在最前 */
   spotlight?: boolean
   /** 标记为学生作品（课程实践产出），渲染「学生项目」徽章 */
   student?: boolean
@@ -130,6 +132,30 @@ export const projectCategories: { key: ProjectCategory; label: string }[] = [
 ]
 
 export const projects: Project[] = [
+  // ---------- 主线项目：按“怎样构建对知识的理解”这套方法做的产品，点开是各自的站点 ----------
+  {
+    id: 'ds-course',
+    title: '《数据结构：从问题到表示》',
+    description:
+      '一门完整的《数据结构》课：每章从一个要解决的问题出发，把复杂概念简化为能自己动手解决的问题。图文、视频加题目，持续更新。',
+    tags: ['图文', '视频', '题目'],
+    href: 'https://learn.riverlin.me/',
+    category: 'pedagogy',
+    core: true,
+    cover: '/images/learn/cover.webp',
+  },
+  {
+    id: 'cmap',
+    title: '概念地图应用',
+    description:
+      '围绕一个焦点问题画出概念和命题的概念地图工具，一张大图下面可以挂许多张小图。《数据结构》的 1 张大图和 21 张小图就放在里面。',
+    tags: ['概念地图', '焦点问题', '大图与小图'],
+    href: 'https://cmap.riverlin.me',
+    category: 'deconstruction',
+    core: true,
+    cover: '/images/cmap/cover.webp',
+  },
+  // ---------- AI 实践项目 ----------
   {
     id: 'exam-grader',
     title: '试卷批改 Agent',
@@ -514,6 +540,8 @@ export const projects: Project[] = [
     category: 'deconstruction',
     featured: true,
     spotlight: true,
+    // 首页卡片封面（原来首页大图展示里的图）
+    cover: '/images/deconstruct/reading.webp',
     detail: {
       detailDescription:
         '人的学习与成长，源于读到优质信息——把它拆解、沉淀，再用进自己的创作。解构就是这样一个 AI 灵感库：帮你把刷到的好内容一键收藏，替你拆解其中的门道、沉淀成可复用的灵感，让每一次输入都成为下一次创作的养料。它是一个本地化的个人 AI 灵感库，口号「解构别人，写出自己」，跑通 拆解 → 沉淀 → 创作 的闭环。① 阅读·拆解：通过微信把视频号 / B站 / YouTube 的分享链接发来（或在内容库点「＋」），后端经 Cloudflare Worker 解析、yt-dlp 下载、Whisper 转写落库，再用 whwm-reading-analysis 按 WHWM 四模块（What / How / Why / Meaningful）把内容拆到骨架级——How 是重中之重、Why 按古典三艺列机制清单；还可按需做拉片、仿写、选题三种解构。② 组件库·沉淀：writing-components 把这些分析里「表达方式」的启发提炼成可按写作环节检索的组件卡，并生成作者签名配方，成为可复用的第二大脑。③ 写作·创作：whwm-writer 五角色引擎（选题→调研→结构→写稿→审稿）用组件库驱动，产出中心明确的新文章 / 书。整个灵感库以 Markdown 为唯一数据源，由本地 Express + React 应用索引、浏览、搜索并驱动各条流水线；分析质量由双层 evals（结构脚本 + LLM 裁判 rubric）回归把关。仓库当前为私有，如需访问请联系我。',
@@ -689,6 +717,8 @@ export const projects: Project[] = [
     category: 'pedagogy',
     featured: true,
     spotlight: true,
+    // 首页卡片封面（原来首页大图展示里的图）
+    cover: '/images/ai-teach-video/douyin-showcase.webp',
     detail: {
       detailDescription:
         '视频创作 Agent 是一套把中文技术文章自动做成讲解短视频的多 Agent 流水线。三个 Claude Code subagent 各司其职——分镜设计师把文章改写成逐句旁白与动画 beat，内容评审师按留存清单预检每一段，动画设计师产出 Manim 动画；由 /new-episode 技能把三者编排成一条自动流水线，并用 eval 对内容评审的黄金用例做回归、发布后回填真实留存数据。架构上采用「共享引擎 + 每集零件」：引擎（dsvkit.py、TTS、build.sh）全系列复用，每集只改旁白与动画。它逐一啃下了视频制作各环节最难的工程问题（见下方「解决的典型问题」）。仓库当前为私有，如需访问请联系我。',
