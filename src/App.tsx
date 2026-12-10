@@ -17,8 +17,8 @@ const About = lazy(() => import('./components/About'))
 const Course = lazy(() => import('./components/Course'))
 
 /*
- * /understanding 原来是本站抄的一份理解地图（应用，cmap.riverlin.me）首页，现在内容只留在应用那边。
- * 旧地址上过线，可能被分享过，所以留着这条路由，打开就转到应用首页。
+ * /understanding 原来是本站抄的一份理解地图（应用，cmap.riverlin.me）理念页，现在内容只留在应用那边。
+ * 旧地址上过线，可能被分享过，所以留着这条路由，打开就转到应用的理念页（#/welcome）。
  * 目标地址带 #，用前端跳转，本地和线上表现一样。
  */
 const CMAP_WELCOME = 'https://cmap.riverlin.me/#/welcome'
@@ -32,7 +32,7 @@ function UnderstandingMoved() {
       <p style={{ fontSize: '15px', color: 'var(--text-secondary)' }}>
         这一页已经移到{' '}
         <a className="link" href={CMAP_WELCOME}>
-          理解地图的首页
+          理解地图
         </a>
         ，正在跳转。
       </p>

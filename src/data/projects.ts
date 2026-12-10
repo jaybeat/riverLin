@@ -161,8 +161,8 @@ export const projects: Project[] = [
     description:
       '一门学科画成一张大图和若干张小图。现在有《数据结构》的整套图和初中物理的大图。',
     tags: ['概念地图', '大图与小图', '免登录查看'],
-    // 带 #/welcome：应用还没有公开的学科列表，访客从应用首页的入口进《数据结构》的图
-    href: 'https://cmap.riverlin.me/#/welcome',
+    // 应用的根地址：访客不登录看到的是公开的学科列表（理念页在 #/welcome，研究区块末尾链过去）
+    href: 'https://cmap.riverlin.me',
     category: 'deconstruction',
     core: true,
     value: '看清一门学科的核心概念怎样连成一个整体。',
@@ -488,7 +488,7 @@ export const projects: Project[] = [
           desc: '标准版本、任务说明原文、报告原文、候选改动和我的决定，存成一份评审记录',
         },
       ],
-      appUrl: 'https://cmap.riverlin.me/#/welcome',
+      appUrl: 'https://cmap.riverlin.me',
       footnote:
         '方法受吴金闪《概念地图学习与教学方法》启发，评审标准每一条的依据都标了书上的页码。概念地图由 Joseph Novak 提出。',
     },

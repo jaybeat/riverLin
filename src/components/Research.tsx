@@ -12,15 +12,15 @@ import '../cmap/cmap.css'
  * 首页的“研究”：人怎样才算真正理解一门学科。分三块，每块一个问题、一段话、一张概念地图：
  *   1 为什么要理解，理解是什么   2 怎样真正理解一门学科   3 一个例子：《数据结构》
  * 第二块的文字旁边还有一张三层金字塔（LayerPyramid）：先交代知识有哪三层，概念地图再讲三层怎么连。
- * 第二、三张图是理解地图（应用，cmap.riverlin.me）首页的原图（src/cmap/maps.ts、example.ts，用 npm run sync:cmap 同步，不手改）；
+ * 第二、三张图是理解地图（应用，cmap.riverlin.me）理念页的原图（src/cmap/maps.ts、example.ts，用 npm run sync:cmap 同步，不手改）；
  * 文字每块一两句，只写图说不了的结论和否定，不复述图里的命题：一来和图重复，二来那边改了图这边的话就过时。
- * 更细的介绍（真实的小图、概念地图的四个要素）在应用首页，末尾链接过去。
+ * 更细的介绍（真实的小图、概念地图的四个要素）在应用的理念页（#/welcome），末尾链接过去。
  * 做成的产品在下面的“项目”里。
  * 出处：标了 ¹ 的两句来源于吴金闪《概念地图学习与教学方法》，在页尾点名是哪两个观点；
  * ¹ 只标在来自书的句子上，没标的（AI 这条线、《数据结构》的例子）是自己的，所以不能随手多标。
  */
 
-/** 理解地图（应用）的首页。带 #/welcome：根地址对已登录的人会进工作页 */
+/** 理解地图（应用）的理念页。带 #/welcome：应用的根地址是公开的学科列表（项目那一行链的是它），理念单独在这一页 */
 const CMAP_WELCOME = 'https://cmap.riverlin.me/#/welcome'
 /** 《数据结构：从问题到表示》课程 */
 const COURSE = 'https://learn.riverlin.me/'
@@ -140,7 +140,7 @@ export default function Research() {
       </Part>
 
       <div className="home-entries home-entries-end">
-        <Out href={CMAP_WELCOME}>在理解地图的首页读更细的介绍</Out>
+        <Out href={CMAP_WELCOME}>在理解地图读更细的介绍</Out>
       </div>
     </section>
   )
