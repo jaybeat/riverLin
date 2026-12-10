@@ -6,6 +6,12 @@ import { projects } from './projects'
  * 区块组件（Research、Projects、Writings）和侧边目录（HomeToc）都从这里取，标题和锚点不各写一份。
  */
 
+/** 公众号「林小川说学习」。公众号没有固定的主页网址：url 是那篇汇总各系列的合集文章，qr 是关注用的二维码 */
+export const WECHAT = {
+  url: 'https://mp.weixin.qq.com/s/ZZXw3tdWwNJGSr1pTD7HOA',
+  qr: '/images/wechat-qr.webp',
+} as const
+
 /** 「研究」的三块。title 是页面上的小标题，toc 是目录里用的短写法（不写就用 title） */
 export const RESEARCH_PARTS = {
   why: { id: 'research-why', title: '为什么要理解，理解是什么', toc: '为什么要理解' },

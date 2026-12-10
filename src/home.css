@@ -14,8 +14,26 @@
 .home-roles { margin-top: 14px; font-size: 15px; color: var(--text-secondary); }
 .home-one { margin-top: 20px; font-size: 20px; line-height: 1.7; color: var(--text-primary); }
 .home-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 20px; font-size: 14px; }
-.home-links a { color: var(--text-secondary); border-bottom: 1px solid var(--border); transition: color .2s ease, border-color .2s ease; }
-.home-links a:hover { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+.home-links a, .home-links button { color: var(--text-secondary); border-bottom: 1px solid var(--border); transition: color .2s ease, border-color .2s ease; }
+.home-links a:hover, .home-links button:hover, .home-links button[aria-expanded="true"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+/* “邮箱”是按钮，样子和旁边的链接一样 */
+.home-links button { padding: 0; font: inherit; background: none; border-width: 0 0 1px; border-style: solid; cursor: pointer; }
+
+/*
+ * 小卡片（HoverCard.tsx）：触发元素下面弹出的一张卡片，用在“公众号”（二维码）和“邮箱”（地址加复制）上。
+ * .home-card 是透明的一层，上面留 8px 的空当接住鼠标，从触发元素移到卡片上不会断；.up 时翻到上方。
+ */
+.home-card-wrap { position: relative; display: inline-block; }
+/* width: max-content：卡片是绝对定位的，不写的话宽度会被触发元素那几个字的宽度压扁 */
+.home-card { position: absolute; top: 100%; left: 0; z-index: 20; display: block; width: max-content; max-width: calc(100vw - 24px); padding-top: 8px; }
+.home-card.up { top: auto; bottom: 100%; padding-top: 0; padding-bottom: 8px; }
+.home-card-box { display: block; padding: 10px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-hover); }
+.home-card-qr { display: block; width: 200px; height: auto; border-radius: 6px; }
+.home-card-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 2px 4px; }
+.home-card-mail > * { white-space: nowrap; }
+.home-card-addr { font-family: var(--font-mono); font-size: 13px; color: var(--text-primary); user-select: all; }
+.home-card-mail button { flex-shrink: 0; min-width: 52px; padding: 4px 10px; font: inherit; font-size: 12px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.home-card-mail button:hover { color: var(--text-primary); border-color: var(--text-muted); }
 
 /* 区块：标题加一条细线。标题比区块里的小标题（18px）大一级：名字 44 → 栏目 22 → 小标题 18 → 正文 16.5 */
 .home-section { margin-top: 64px; scroll-margin-top: 24px; }
@@ -51,7 +69,7 @@
 .home-project h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; line-height: 1.5; color: var(--text-primary); }
 .home-project-arrow { flex-shrink: 0; color: var(--text-muted); opacity: 0; transition: opacity .25s ease; }
 .home-project:hover .home-project-arrow, .home-project:focus-visible .home-project-arrow { opacity: 1; }
-.home-project-research { margin-top: 6px; font-size: 15.5px; line-height: 1.7; color: var(--text-primary); }
+.home-project-value { margin-top: 6px; font-size: 15.5px; line-height: 1.7; color: var(--text-primary); }
 .home-project-desc { margin-top: 4px; font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
 .home-project-tags { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
 .home-more { margin-top: 16px; font-size: 14px; color: var(--text-secondary); }
@@ -69,10 +87,11 @@
 .home-group-block { scroll-margin-top: 8px; }
 
 /*
- * 侧边目录：两级，固定在左边的空白里、上下居中。平时很淡，当前所在的条目变深。
- * 默认不显示；屏幕够宽（左边空白放得下它而不碰到 880px 的图）才出现，见下面的断点。
+ * 目录（HomeToc.tsx）：两级，同一份列表两种样子，断点 1280px。
+ * 够宽：固定在左边的空白里、上下居中，平时很淡，当前所在的条目变深。左边空白要放得下它而不碰到 880px 的图。
+ * 不够宽：右下角一个“目录”按钮，点开后列表是按钮上方的一张面板。
  */
-.home-toc { display: none; position: fixed; top: 50%; left: max(16px, calc(50% - 640px)); width: 150px; transform: translateY(-50%); z-index: 5; font-size: 13px; line-height: 1.5; }
+.home-toc { font-size: 13px; line-height: 1.5; }
 .home-toc ul { list-style: none; margin: 0; padding: 0; }
 .home-toc > ul > li + li { margin-top: 14px; }
 .home-toc a { display: block; padding: 3px 0; color: var(--text-muted); transition: color .2s ease; }
@@ -80,7 +99,20 @@
 .home-toc > ul > li > a { font-weight: 500; letter-spacing: 1px; color: var(--text-secondary); }
 .home-toc > ul > li > a.on { color: var(--text-primary); }
 .home-toc ul ul { margin-top: 2px; padding-left: 12px; border-left: 1px solid var(--border); font-size: 12.5px; }
-@media (min-width: 1280px) { .home-toc { display: block; } }
+.home-toc-btn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font: inherit; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.home-toc-btn:hover, .home-toc-btn[aria-expanded="true"] { color: var(--text-primary); border-color: var(--text-muted); }
+@media (max-width: 1279.98px) {
+  .home-toc { display: none; position: fixed; right: 16px; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: 208px; max-height: calc(100vh - 110px); overflow-y: auto; padding: 14px 16px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-hover); }
+  .home-toc.open { display: block; }
+  /* 面板里是手指点的，行距放宽一些 */
+  .home-toc a { padding: 5px 0; }
+  /* 页面最后留出按钮的位置，页尾的字能滚到按钮上面 */
+  .home { padding-bottom: 88px; }
+}
+@media (min-width: 1280px) {
+  .home-toc { position: fixed; top: 50%; left: max(16px, calc(50% - 640px)); width: 150px; transform: translateY(-50%); z-index: 5; }
+  .home-toc-btn { display: none; }
+}
 
 /* 页尾：引用署名和版权 */
 .home-foot { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; line-height: 1.9; color: var(--text-muted); }
@@ -102,7 +134,14 @@
   /* 节点多的图在窄屏上不缩小，左右滑动着看；滑动区伸到屏幕两边 */
   .home-figure-wide { margin-left: -24px; margin-right: -24px; padding: 0 24px 4px; overflow-x: auto; }
   .home-figure-wide .welcome-map { min-width: 640px; }
-  .home-swipe { display: inline; }
+  .home-swipe { display: block; }
+  /*
+   * 小卡片在窄屏上不跟着触发元素的左边排（会顶出屏幕右边，手机浏览器还会因此把整页撑宽），
+   * 改成贴着它所在那一行的左边，最宽就是那一行。
+   */
+  .home-links, .home-more { position: relative; }
+  .home-card-wrap { position: static; }
+  .home-card { max-width: 100%; }
   /* 小图排到那段话的下面，居中 */
   .home-part-row { grid-template-columns: 1fr; gap: 20px; justify-items: center; }
 }

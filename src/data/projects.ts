@@ -138,8 +138,8 @@ export interface Project {
   student?: boolean
   /** 卡片封面图；缺省时回退到首张 screenshot，再缺省用渐变占位封面 */
   cover?: string
-  /** 主线项目专用：它和首页「研究」的关系，一句话，显示在项目那一行的标题下面 */
-  research?: string
+  /** 主线项目专用：它给用的人带来什么，一句话，显示在项目那一行的标题下面。写能看清、弄明白什么，不写它和「研究」的关系 */
+  value?: string
   /** 主线项目专用：侧边目录里用的短名；不写就用 title */
   tocTitle?: string
   detail?: ProjectDetailData
@@ -156,18 +156,20 @@ export const projects: Project[] = [
   // 有 detail 的先进介绍页，没有的点开直接是站点 ----------
   {
     id: 'cmap',
-    title: '概念地图应用',
+    // 「理解地图」是产品名（为理解一门学科而画的图）；「概念地图」是方法名，留在简介和标签里
+    title: '理解地图',
     description:
-      '围绕一个焦点问题画出概念和命题的概念地图工具，一张大图下面可以挂许多张小图。《数据结构》的 1 张大图和 21 张小图就放在里面。',
-    tags: ['概念地图', '焦点问题', '大图与小图'],
-    href: 'https://cmap.riverlin.me',
+      '一门学科画成一张大图和若干张小图。现在有《数据结构》的整套图和初中物理的大图。',
+    tags: ['概念地图', '大图与小图', '免登录查看'],
+    // 带 #/welcome：应用还没有公开的学科列表，访客从应用首页的入口进《数据结构》的图
+    href: 'https://cmap.riverlin.me/#/welcome',
     category: 'deconstruction',
     core: true,
-    research: '研究里说联系要画出来才看得见，这是画它的工具。',
+    value: '看清一门学科的核心概念怎样连成一个整体。',
     cover: '/images/cmap/cover.webp',
     detail: {
       detailDescription:
-        '概念地图应用是放图的地方：围绕一个焦点问题画出概念和命题，一张大图下面挂许多张小图。更花功夫的是图本身怎么做出来、怎么审。我按吴金闪“以概念地图为基础的课程教学体系”来做：一门课一张大图，讲这门课的大图景、核心概念和核心关系；每个需要深想的地方一张小图。图由 AI 助手起草，节点、命题和出处都写在脚本里，运行后生成可以导入 CmapTools 的文件和网页预览。一张图要过三层检查：形式、事实、质量。三层查的东西不同，查的人也不同。现在做了两门课：《数据结构》的 1 张大图和 21 张小图已经放进应用；中学物理的大图评过并改完了，小图还在做。',
+        '理解地图是为理解一门学科而画的概念地图：一门学科一张大图，讲这门课的大图景、核心概念和核心关系；每个需要深想的地方一张小图。不用登录，打开就能看。现在有两门：《数据结构》的 1 张大图和 21 张小图，初中物理的大图（小图还在做）。做法按吴金闪“以概念地图为基础的课程教学体系”。更花功夫的是图怎么做出来、怎么审：图由 AI 助手起草，节点、命题和出处都写在脚本里，运行后生成可以导入 CmapTools 的文件和网页预览。一张图要过三层检查：形式、事实、质量。三层查的东西不同，查的人也不同。',
       highlights: [
         '一张大图下挂多张小图',
         '三层检查：形式、事实、质量',
@@ -188,7 +190,7 @@ export const projects: Project[] = [
         },
         {
           src: '/images/cmap/physics-big-map.webp',
-          caption: '中学物理（初中篇）大图的预览，进行中：按评审反馈改过一轮之后的版本，粗边框是基本概念，还没有放进应用',
+          caption: '中学物理（初中篇）大图，已放进应用。这张是按评审反馈改过一轮之后的网页预览，粗边框是基本概念',
         },
       ],
       sections: [
@@ -486,7 +488,7 @@ export const projects: Project[] = [
           desc: '标准版本、任务说明原文、报告原文、候选改动和我的决定，存成一份评审记录',
         },
       ],
-      appUrl: 'https://cmap.riverlin.me',
+      appUrl: 'https://cmap.riverlin.me/#/welcome',
       footnote:
         '方法受吴金闪《概念地图学习与教学方法》启发，评审标准每一条的依据都标了书上的页码。概念地图由 Joseph Novak 提出。',
     },
@@ -495,12 +497,12 @@ export const projects: Project[] = [
     id: 'layers',
     title: '系统分解图',
     description:
-      '把一件实物一层一层拆开看：从它所在的大系统一直拆到零件和材料，每一层都看整体功能、内部结构、运行规律。现有手表和洗手池下水器两个主题。',
+      '从它所在的大系统拆到零件和材料，每一层都看整体功能、内部结构、运行规律。现有机械手表和洗手池下水器两个主题。',
     tags: ['实物系统', '逐层分解', '交互图解'],
     href: 'https://layers.riverlin.me',
     category: 'deconstruction',
     core: true,
-    research: '同样的分层和联系，用到实物系统上。',
+    value: '看懂一件实物是怎样工作的，从整体一直看到零件。',
     cover: '/images/layers/cover.webp',
     detail: {
       detailDescription:
@@ -640,12 +642,12 @@ export const projects: Project[] = [
     id: 'ds-course',
     title: '《数据结构：从问题到表示》',
     description:
-      '一门完整的《数据结构》课：每章从一个要解决的问题出发，把复杂概念简化为能自己动手解决的问题。图文、视频加题目，持续更新。',
+      '一门完整的课，每章从一个要解决的问题讲起。图文、视频加题目，持续更新。',
     tags: ['图文', '视频', '题目'],
     href: 'https://learn.riverlin.me/',
     category: 'pedagogy',
     core: true,
-    research: '研究第三块那个例子，做成了一门完整的课。',
+    value: '弄明白每种数据结构是为解决什么问题而来的。',
     tocTitle: '《数据结构》课程',
     cover: '/images/learn/cover.webp',
   },

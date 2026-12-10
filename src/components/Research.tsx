@@ -12,7 +12,7 @@ import '../cmap/cmap.css'
  * 首页的“研究”：人怎样才算真正理解一门学科。分三块，每块一个问题、一段话、一张概念地图：
  *   1 为什么要理解，理解是什么   2 怎样真正理解一门学科   3 一个例子：《数据结构》
  * 第二块的文字旁边还有一张三层金字塔（LayerPyramid）：先交代知识有哪三层，概念地图再讲三层怎么连。
- * 第二、三张图是概念地图应用首页的原图（src/cmap/maps.ts、example.ts，用 npm run sync:cmap 同步，不手改）；
+ * 第二、三张图是理解地图（应用，cmap.riverlin.me）首页的原图（src/cmap/maps.ts、example.ts，用 npm run sync:cmap 同步，不手改）；
  * 文字每块一两句，只写图说不了的结论和否定，不复述图里的命题：一来和图重复，二来那边改了图这边的话就过时。
  * 更细的介绍（真实的小图、概念地图的四个要素）在应用首页，末尾链接过去。
  * 做成的产品在下面的“项目”里。
@@ -20,7 +20,7 @@ import '../cmap/cmap.css'
  * ¹ 只标在来自书的句子上，没标的（AI 这条线、《数据结构》的例子）是自己的，所以不能随手多标。
  */
 
-/** 概念地图应用的首页。带 #/welcome：根地址对已登录的人会进工作页 */
+/** 理解地图（应用）的首页。带 #/welcome：根地址对已登录的人会进工作页 */
 const CMAP_WELCOME = 'https://cmap.riverlin.me/#/welcome'
 /** 《数据结构：从问题到表示》课程 */
 const COURSE = 'https://learn.riverlin.me/'
@@ -66,19 +66,17 @@ function Part({
 }
 
 /**
- * 图和图下的一行提示。图框都一样宽。图下不写出处：出处靠正文里的 ¹ 和页尾（Footer.tsx）。
+ * 一张图。图框都一样宽。图下不写出处（出处靠正文里的 ¹ 和页尾 Footer.tsx），也不写操作提示：
+ * 读图要知道的事写进正文。唯一的例外是窄屏上的“左右滑动”，只在要滑动的图下面、只在窄屏上出现。
  * wide：节点多、窄屏上不放大字的图，窄屏上改成左右滑动；fit：画布窄的图，图本身限宽、在框里居中，不放大到铺满
  */
-function Figure({ map, hint, wide, fit }: { map: MapDef; hint: string; wide?: boolean; fit?: boolean }) {
+function Figure({ map, wide, fit }: { map: MapDef; wide?: boolean; fit?: boolean }) {
   return (
     <>
       <div className={`home-figure${wide ? ' home-figure-wide' : ''}${fit ? ' home-figure-fit' : ''}`}>
         <MapInView map={map} />
       </div>
-      <p className="welcome-hint">
-        {wide && <span className="home-swipe">左右滑动看整张图；</span>}
-        {hint}
-      </p>
+      {wide && <p className="welcome-hint home-swipe">左右滑动看整张图</p>}
     </>
   )
 }
@@ -95,7 +93,9 @@ export default function Research() {
   return (
     <section id="research" className="home-section">
       <h2 className="home-title">研究</h2>
-      <p className="home-lead">分三步回答：为什么更需要理解，怎样真正理解一门学科，再看一个例子。</p>
+      <p className="home-lead">
+        分三步回答，每步一张概念地图：为什么更需要理解，怎样真正理解一门学科，再看一个例子。
+      </p>
 
       <Part
         no={1}
@@ -109,11 +109,7 @@ export default function Research() {
           </>
         }
       >
-        <Figure
-          fit
-          map={WHY_UNDERSTAND}
-          hint="这是一张概念地图：指向任意一条连线，读出它说的那句话"
-        />
+        <Figure fit map={WHY_UNDERSTAND} />
       </Part>
 
       <Part
@@ -128,23 +124,15 @@ export default function Research() {
           </>
         }
       >
-        <Figure
-          wide
-          map={TEMPLATE}
-          hint="指向任意一条连线，读出它说的那句话"
-        />
+        <Figure wide map={TEMPLATE} />
       </Part>
 
       <Part
         no={3}
         part={RESEARCH_PARTS.example}
-        text="拿《数据结构》照着做了一遍，下面是这门课的三层。整门课画成了 1 张大图和 21 张小图。"
+        text="拿《数据结构》照着做了一遍：竖着看是三层，横着看是三个基本问题。整门课画成了 1 张大图和 21 张小图。"
       >
-        <Figure
-          wide
-          map={DS_ORG}
-          hint="横着看是三个基本问题，竖着看是三层；指向任意一条连线，读出它说的那句话"
-        />
+        <Figure wide map={DS_ORG} />
         <div className="home-entries">
           <Out href={DS_FULL}>打开整门课的图</Out>
           <Out href={COURSE}>去上这门课</Out>
@@ -152,7 +140,7 @@ export default function Research() {
       </Part>
 
       <div className="home-entries home-entries-end">
-        <Out href={CMAP_WELCOME}>在概念地图应用的首页读更细的介绍</Out>
+        <Out href={CMAP_WELCOME}>在理解地图的首页读更细的介绍</Out>
       </div>
     </section>
   )

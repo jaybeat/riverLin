@@ -1,5 +1,5 @@
 /*
- * 把概念地图应用首页的图同步到本站：从 cmap 仓库原样复制，只在最前面加两行头注。
+ * 把理解地图（应用，cmap.riverlin.me）首页的图同步到本站：从 cmap 仓库原样复制，只在最前面加两行头注。
  *
  *   npm run sync:cmap            复制
  *   npm run sync:cmap -- --check 只比较，不写；有差别时退出码为 1

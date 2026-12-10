@@ -232,7 +232,7 @@ export function ProjectCard({ project }: { project: Project }) {
 }
 
 /**
- * 主线项目的一行：左边封面，右边标题、它和「研究」的关系、简介、标签。首页「项目」一行一个。
+ * 主线项目的一行：左边封面，右边标题、它给用的人带来什么（value）、简介、标签。首页「项目」一行一个。
  * 整行可点，去向和卡片一样：有介绍页的进介绍页，没有的打开站点。样子在 home.css 的 .home-project。
  */
 export function ProjectRow({ project, id }: { project: Project; id?: string }) {
@@ -264,7 +264,7 @@ export function ProjectRow({ project, id }: { project: Project; id?: string }) {
           {project.title}
           <Arrow className="home-project-arrow" size={15} strokeWidth={1.5} />
         </h3>
-        {project.research && <p className="home-project-research">{project.research}</p>}
+        {project.value && <p className="home-project-value">{project.value}</p>}
         <p className="home-project-desc">{project.description}</p>
         <span className="home-project-tags">{project.tags.slice(0, 3).join(' · ')}</span>
       </div>
