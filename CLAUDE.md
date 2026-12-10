@@ -30,7 +30,7 @@ Adding a project or article means appending a typed object to the array. List re
 
 **Articles render Markdown.** An article's `content` field is a Markdown string. `ArticleDetail.tsx` renders it with `react-markdown` + `remark-gfm`. Element styling is **not** in CSS — it lives in the `markdownComponents` map inside `ArticleDetail.tsx` (inline styles per `h2`/`p`/`img`/etc.). Adjust rendering there.
 
-**Projects with detail pages.** A project gets a detail page only when it has `featured: true` and a `detail` object (`ProjectDetailData`). `href` may be an external URL (GitHub) or an internal route; `appUrl` likewise points to a live demo (external or an internal path like `/fragments`).
+**Projects with detail pages.** A project gets a detail page when it has a `detail` object (`ProjectDetailData`): its card then goes to `/project/:id` instead of opening `href` (`featured: true` only adds the star). This also applies to the `core: true` 主线 projects (`cmap`, `layers`). `href` may be an external URL (GitHub) or an internal route; `appUrl` points to the live product (external, opened in a new tab, or an internal path like `/fragments`) and is enough on its own to show the bottom "打开应用" button. For content that fits none of the fixed blocks, use `detail.sections` — generic "title + caption + items" blocks rendered in array order after 功能概述, as `cards` or `rows`.
 
 ## Conventions
 

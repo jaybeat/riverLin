@@ -208,7 +208,11 @@ export default function ProjectDetail() {
               marginBottom: '16px',
             }}
           >
-            {project.student ? 'Student Project' : 'Featured Project'}
+            {project.student
+              ? 'Student Project'
+              : project.core
+                ? 'Core Project'
+                : 'Featured Project'}
           </p>
           <h1
             style={{
@@ -629,6 +633,122 @@ export default function ProjectDetail() {
           </motion.div>
         )}
 
+        {/* 通用板块：标题 + 说明 + 条目（卡片网格或细线列表） */}
+        {detail?.sections?.map((section) => (
+          <motion.div
+            key={section.title}
+            variants={sectionVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
+          >
+            <h2
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '24px',
+                fontWeight: 600,
+                color: 'var(--text-primary)',
+                marginBottom: section.caption ? '8px' : '24px',
+                letterSpacing: '-0.5px',
+              }}
+            >
+              {section.title}
+            </h2>
+            {section.caption && (
+              <p
+                style={{
+                  fontSize: '14px',
+                  lineHeight: 1.7,
+                  color: 'var(--text-muted)',
+                  marginBottom: '24px',
+                }}
+              >
+                {section.caption}
+              </p>
+            )}
+            {section.layout === 'cards' ? (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                  gap: '16px',
+                }}
+              >
+                {section.items.map((item) => (
+                  <div
+                    key={item.name}
+                    style={{
+                      background: 'var(--bg-secondary)',
+                      borderRadius: '16px',
+                      border: '1px solid var(--border)',
+                      padding: '20px',
+                    }}
+                  >
+                    <h3
+                      style={{
+                        fontSize: '15px',
+                        fontWeight: 600,
+                        color: 'var(--text-primary)',
+                        marginBottom: '10px',
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {item.name}
+                    </h3>
+                    <p
+                      style={{
+                        fontSize: '13.5px',
+                        lineHeight: 1.7,
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style={{ borderTop: '1px solid var(--border)' }}>
+                {section.items.map((item) => (
+                  <div
+                    key={item.name}
+                    // 宽屏左名称右说明；窄屏放不下时说明换到名称下面
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '6px 24px',
+                      padding: '16px 0',
+                      borderBottom: '1px solid var(--border)',
+                    }}
+                  >
+                    <span
+                      style={{
+                        flex: '0 0 170px',
+                        fontSize: '15px',
+                        fontWeight: 600,
+                        lineHeight: 1.5,
+                        color: 'var(--text-primary)',
+                      }}
+                    >
+                      {item.name}
+                    </span>
+                    <span
+                      style={{
+                        flex: '1 1 260px',
+                        fontSize: '14px',
+                        lineHeight: 1.7,
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {item.desc}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        ))}
+
         {/* 多 Agent 编排 */}
         {detail?.agents && (
           <motion.div
@@ -744,16 +864,18 @@ export default function ProjectDetail() {
               {detail.challenges.map((c) => (
                 <div
                   key={c.problem}
+                  // 宽屏左问题右解法；窄屏放不下时解法换到问题下面
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'minmax(120px, 150px) 1fr',
-                    gap: '16px 24px',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '6px 24px',
                     padding: '16px 0',
                     borderBottom: '1px solid var(--border)',
                   }}
                 >
                   <span
                     style={{
+                      flex: '0 0 150px',
                       fontSize: '15px',
                       fontWeight: 600,
                       lineHeight: 1.5,
@@ -764,6 +886,7 @@ export default function ProjectDetail() {
                   </span>
                   <span
                     style={{
+                      flex: '1 1 260px',
                       fontSize: '14px',
                       lineHeight: 1.7,
                       color: 'var(--text-secondary)',
@@ -795,7 +918,7 @@ export default function ProjectDetail() {
                 letterSpacing: '-0.5px',
               }}
             >
-              处理流水线
+              {detail.pipelineTitle || '处理流水线'}
             </h2>
             <div
               style={{
@@ -826,7 +949,7 @@ export default function ProjectDetail() {
                         height: '36px',
                         borderRadius: '50%',
                         background:
-                          step.type === 'script'
+                          step.type === 'script' || step.type === 'human'
                             ? 'var(--bg-secondary)'
                             : step.type === 'llm'
                               ? 'var(--text-primary)'
@@ -842,9 +965,11 @@ export default function ProjectDetail() {
                         fontSize: '13px',
                         fontWeight: 600,
                         border:
-                          step.type === 'script'
-                            ? '1.5px solid var(--border)'
-                            : 'none',
+                          step.type === 'human'
+                            ? '1.5px solid var(--text-primary)'
+                            : step.type === 'script'
+                              ? '1.5px solid var(--border)'
+                              : 'none',
                         flexShrink: 0,
                       }}
                     >
@@ -901,7 +1026,9 @@ export default function ProjectDetail() {
                           ? 'SCRIPT'
                           : step.type === 'llm'
                             ? 'LLM'
-                            : 'SCRIPT + LLM'}
+                            : step.type === 'human'
+                              ? 'HUMAN'
+                              : 'SCRIPT + LLM'}
                       </span>
                     </div>
                     <p
@@ -1149,8 +1276,8 @@ export default function ProjectDetail() {
           </motion.div>
         )}
 
-        {/* GitHub CTA */}
-        {detail?.githubUrl && (
+        {/* CTA：打开应用 / GitHub 仓库 */}
+        {(detail?.githubUrl || detail?.appUrl) && (
           <motion.div
             variants={sectionVariants}
             initial="hidden"
@@ -1185,7 +1312,9 @@ export default function ProjectDetail() {
                 marginRight: 'auto',
               }}
             >
-              查看 GitHub 仓库了解完整的实现细节与使用方法。
+              {detail.githubUrl
+                ? '查看 GitHub 仓库了解完整的实现细节与使用方法。'
+                : '打开应用，直接上手看。'}
             </p>
             <div
               style={{
@@ -1198,26 +1327,41 @@ export default function ProjectDetail() {
               {detail.appUrl && (
                 <a
                   href={detail.appUrl}
+                  // 站外地址新开标签；站内路径（如 /fragments）留在当前页
+                  {...(/^https?:/.test(detail.appUrl)
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                  // 没有 GitHub 仓库时，「打开应用」就是主按钮
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '8px',
                     padding: '14px 28px',
-                    background: 'var(--bg-primary)',
-                    color: 'var(--text-primary)',
+                    background: detail.githubUrl
+                      ? 'var(--bg-primary)'
+                      : 'var(--text-primary)',
+                    color: detail.githubUrl
+                      ? 'var(--text-primary)'
+                      : 'var(--bg-primary)',
                     borderRadius: '14px',
                     fontSize: '15px',
                     fontWeight: 500,
                     textDecoration: 'none',
-                    border: '1.5px solid var(--border)',
+                    border: detail.githubUrl
+                      ? '1.5px solid var(--border)'
+                      : '1.5px solid var(--text-primary)',
                     transition: 'all 0.3s ease',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--text-muted)'
+                    if (detail.githubUrl)
+                      e.currentTarget.style.borderColor = 'var(--text-muted)'
+                    else e.currentTarget.style.opacity = '0.85'
                     e.currentTarget.style.transform = 'translateY(-2px)'
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--border)'
+                    if (detail.githubUrl)
+                      e.currentTarget.style.borderColor = 'var(--border)'
+                    else e.currentTarget.style.opacity = '1'
                     e.currentTarget.style.transform = 'translateY(0)'
                   }}
                 >
@@ -1225,35 +1369,37 @@ export default function ProjectDetail() {
                   打开应用
                 </a>
               )}
-              <a
-                href={detail.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '14px 28px',
-                  background: 'var(--text-primary)',
-                  color: 'var(--bg-primary)',
-                  borderRadius: '14px',
-                  fontSize: '15px',
-                  fontWeight: 500,
-                  textDecoration: 'none',
-                  transition: 'all 0.3s ease',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.opacity = '0.85'
-                  e.currentTarget.style.transform = 'translateY(-2px)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.opacity = '1'
-                  e.currentTarget.style.transform = 'translateY(0)'
-                }}
-              >
-                <Github size={20} strokeWidth={1.5} />
-                查看 GitHub 仓库
-              </a>
+              {detail.githubUrl && (
+                <a
+                  href={detail.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '14px 28px',
+                    background: 'var(--text-primary)',
+                    color: 'var(--bg-primary)',
+                    borderRadius: '14px',
+                    fontSize: '15px',
+                    fontWeight: 500,
+                    textDecoration: 'none',
+                    transition: 'all 0.3s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.opacity = '0.85'
+                    e.currentTarget.style.transform = 'translateY(-2px)'
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.opacity = '1'
+                    e.currentTarget.style.transform = 'translateY(0)'
+                  }}
+                >
+                  <Github size={20} strokeWidth={1.5} />
+                  查看 GitHub 仓库
+                </a>
+              )}
               {detail.extraCta && (
                 <a
                   href={detail.extraCta.url}
@@ -1288,6 +1434,20 @@ export default function ProjectDetail() {
               )}
             </div>
           </motion.div>
+        )}
+
+        {detail?.footnote && (
+          <p
+            style={{
+              paddingTop: '24px',
+              borderTop: '1px solid var(--border)',
+              fontSize: '13px',
+              lineHeight: 1.9,
+              color: 'var(--text-muted)',
+            }}
+          >
+            {detail.footnote}
+          </p>
         )}
       </div>
     </motion.div>
