@@ -16,7 +16,7 @@ export default function Hero() {
       <p className="home-en">RiverLin</p>
       <p className="home-roles">AI 产品经理 · 用系统科学研究学习</p>
       <p className="home-one">
-        我探索一件事：人怎样构建对知识的理解，以及怎样据此做 AI 学习产品。
+        我探索一件事：人怎样才算真正理解一门学科，以及怎样据此做 AI 学习产品。
       </p>
       <nav className="home-links" aria-label="页内导航和外部链接">
         <a href="#research">研究</a>

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "optimize:images": "node scripts/optimize-images.mjs",
+    "sync:cmap": "node scripts/sync-cmap.mjs",
     "predev": "node scripts/optimize-images.mjs",
     "dev": "vite",
     "prebuild": "node scripts/optimize-images.mjs",

@@ -16,7 +16,8 @@
 .welcome-map svg { display: block; width: 100%; height: auto; margin-top: 18px; overflow: visible; }
 .welcome-sentence { min-height: 1.6em; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: clamp(15px, 2vw, 18px); }
 .welcome-sentence b { font-weight: 700; }
-.welcome-sentence-phrase { margin: 0 .6em; }
+/* 连接词不从中间断行（几条亮点连读时一句话会折成两行） */
+.welcome-sentence-phrase { margin: 0 .6em; white-space: nowrap; }
 /* 图下的出处说明（PropMap 的 caption） */
 .welcome-map-note { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--text-secondary); letter-spacing: .5px; }
 /* 图外面的一行提示 */

@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { Fragment, useState, type CSSProperties } from 'react';
 import { DEFAULT_SHEET, HIGHLIGHT_COLOR, shapeRadius } from './sheet';
 import { BoxView } from './BoxView';
 import { FOCUS, edgeGeom, family, useNarrow, type Item } from './draw';
@@ -54,9 +54,13 @@ export function PropMap({ map, caption }: { map: MapDef; caption?: string }) {
   const [active, setActive] = useState<number | null>(null);
   const byId = new Map(map.boxes.map((b) => [b.id, b]));
   const segs = segments(map.props);
-  // 平时读出亮点那句；图没有标亮点（照搬别人的图时）就读第一句
-  const core = Math.max(0, map.props.findIndex((p) => p.core));
-  const shown = map.props[active ?? core];
+  // 平时读出亮点那句；几条亮点首尾相接时连成一句读（这一点 cmap 仓库的原版没有，是本站加的）；
+  // 图没有标亮点（照搬别人的图时）就读第一句。指到哪条命题，只读那一条
+  const cores = map.props.filter((p) => p.core);
+  const chained = cores.every((p, i) => i === 0 || p.s === cores[i - 1].o);
+  const idle = cores.length === 0 ? [map.props[0]] : chained ? cores : [cores[0]];
+  const shown = active === null ? idle : [map.props[active]];
+  const name = (id: string) => byId.get(id)!.text.replace(/\n/g, '');
   const lit = new Set<string>();
   if (active !== null) {
     const p = map.props[active];
@@ -128,11 +132,15 @@ export function PropMap({ map, caption }: { map: MapDef; caption?: string }) {
         </g>
       </svg>
       <figcaption className="welcome-sentence" style={text} aria-live="polite">
-        <b>{byId.get(shown.s)!.text.replace(/\n/g, '')}</b>
-        <span className="welcome-sentence-phrase" style={shown.core ? { color: HIGHLIGHT_COLOR } : undefined}>
-          {byId.get(shown.p)!.text.replace(/\n/g, '')}
-        </span>
-        <b>{byId.get(shown.o)!.text.replace(/\n/g, '')}</b>
+        <b>{name(shown[0].s)}</b>
+        {shown.map((pr) => (
+          <Fragment key={pr.p}>
+            <span className="welcome-sentence-phrase" style={pr.core ? { color: HIGHLIGHT_COLOR } : undefined}>
+              {name(pr.p)}
+            </span>
+            <b>{name(pr.o)}</b>
+          </Fragment>
+        ))}
       </figcaption>
       {caption && <p className="welcome-map-note">{caption}</p>}
     </figure>
