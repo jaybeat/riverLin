@@ -15,7 +15,9 @@ import '../cmap/cmap.css'
  * 第二、三张图是概念地图应用首页的原图（src/cmap/maps.ts、example.ts，用 npm run sync:cmap 同步，不手改）；
  * 文字每块一两句，只写图说不了的结论和否定，不复述图里的命题：一来和图重复，二来那边改了图这边的话就过时。
  * 更细的介绍（真实的小图、概念地图的四个要素）在应用首页，末尾链接过去。
- * 做成的产品在下面的“项目”里。标了 ¹ 的句子受吴金闪《概念地图学习与教学方法》启发，署名在页尾。
+ * 做成的产品在下面的“项目”里。
+ * 出处：标了 ¹ 的两句来源于吴金闪《概念地图学习与教学方法》，在页尾点名是哪两个观点；
+ * ¹ 只标在来自书的句子上，没标的（AI 这条线、《数据结构》的例子）是自己的，所以不能随手多标。
  */
 
 /** 概念地图应用的首页。带 #/welcome：根地址对已登录的人会进工作页 */
@@ -64,14 +66,14 @@ function Part({
 }
 
 /**
- * 图和图下的一行提示。图框都一样宽。
+ * 图和图下的一行提示。图框都一样宽。图下不写出处：出处靠正文里的 ¹ 和页尾（Footer.tsx）。
  * wide：节点多、窄屏上不放大字的图，窄屏上改成左右滑动；fit：画布窄的图，图本身限宽、在框里居中，不放大到铺满
  */
-function Figure({ map, caption, hint, wide, fit }: { map: MapDef; caption: string; hint: string; wide?: boolean; fit?: boolean }) {
+function Figure({ map, hint, wide, fit }: { map: MapDef; hint: string; wide?: boolean; fit?: boolean }) {
   return (
     <>
       <div className={`home-figure${wide ? ' home-figure-wide' : ''}${fit ? ' home-figure-fit' : ''}`}>
-        <MapInView map={map} caption={caption} />
+        <MapInView map={map} />
       </div>
       <p className="welcome-hint">
         {wide && <span className="home-swipe">左右滑动看整张图；</span>}
@@ -110,7 +112,6 @@ export default function Research() {
         <Figure
           fit
           map={WHY_UNDERSTAND}
-          caption="下半张图（理解是什么、不是什么）据吴金闪《概念地图学习与教学方法》第 2.1、2.2 节的正文整理；AI 这条线是我自己的判断。"
           hint="这是一张概念地图：指向任意一条连线，读出它说的那句话"
         />
       </Part>
@@ -130,7 +131,6 @@ export default function Research() {
         <Figure
           wide
           map={TEMPLATE}
-          caption="据吴金闪《概念地图学习与教学方法》第 2.2、6.1、9.1 节整理，书中没有这张图。三层的分法和“生成”的说法来自这本书后来的版本。"
           hint="指向任意一条连线，读出它说的那句话"
         />
       </Part>
@@ -143,7 +143,6 @@ export default function Research() {
         <Figure
           wide
           map={DS_ORG}
-          caption="按上一张图的样子整理。研究对象、三个基本问题和各自的方法取自这门课的大图景；哪些概念算基本、哪些算导出，是我的整理。"
           hint="横着看是三个基本问题，竖着看是三层；指向任意一条连线，读出它说的那句话"
         />
         <div className="home-entries">
