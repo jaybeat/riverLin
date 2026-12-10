@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Hero from './components/Hero'
+import HomeToc from './components/HomeToc'
 import Research from './components/Research'
 import Projects from './components/Projects'
 import Writings from './components/Writings'
@@ -48,6 +49,8 @@ function HomePage() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
     >
+      {/* 侧边目录在正文栏外面，只在宽屏上出现 */}
+      <HomeToc />
       {/* 单栏连续阅读：身份、研究、项目、文章、AI 实践项目，页尾是引用署名 */}
       <main className="home">
         <Hero />

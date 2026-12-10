@@ -25,7 +25,7 @@
 .home-lead { margin-top: 16px; font-size: 15px; line-height: 1.75; color: var(--text-secondary); }
 
 /* 研究：三块，每块是编号加问题、一段话、一张图 */
-.home-part { margin-top: 44px; }
+.home-part { margin-top: 44px; scroll-margin-top: 24px; }
 .home-lead + .home-part { margin-top: 28px; }
 .home-part h3 { font-size: 18px; font-weight: 600; line-height: 1.5; color: var(--text-primary); }
 .home-part-no { margin-right: 10px; font-family: var(--font-mono); font-size: 14px; font-weight: 400; color: var(--text-muted); }
@@ -35,8 +35,6 @@
 .home-part-row .home-part-text { margin-top: 0; }
 .home-cite { margin-left: 1px; font-size: .7em; color: var(--cmap-accent); }
 .home-figure { margin-top: 24px; text-align: center; }
-/* 窄而高的图（第一张）：宽屏上不撑满 880px */
-.home-figure-slim .welcome-map { max-width: 680px; }
 .home-entries { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 20px; font-size: 15px; }
 /* “左右滑动”的提示只在窄屏上出现 */
 .home-swipe { display: none; }
@@ -55,6 +53,23 @@
 .home-post:hover h3 { color: var(--text-primary); }
 .home-post time { flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
 .home-post p { margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 文章的每个分组是侧边目录的跳转目标 */
+.home-group-block { scroll-margin-top: 8px; }
+
+/*
+ * 侧边目录：两级，固定在左边的空白里、上下居中。平时很淡，当前所在的条目变深。
+ * 默认不显示；屏幕够宽（左边空白放得下它而不碰到 880px 的图）才出现，见下面的断点。
+ */
+.home-toc { display: none; position: fixed; top: 50%; left: max(16px, calc(50% - 640px)); width: 150px; transform: translateY(-50%); z-index: 5; font-size: 13px; line-height: 1.5; }
+.home-toc ul { list-style: none; margin: 0; padding: 0; }
+.home-toc > ul > li + li { margin-top: 14px; }
+.home-toc a { display: block; padding: 3px 0; color: var(--text-muted); transition: color .2s ease; }
+.home-toc a:hover, .home-toc a.on { color: var(--text-primary); }
+.home-toc > ul > li > a { font-weight: 500; letter-spacing: 1px; color: var(--text-secondary); }
+.home-toc > ul > li > a.on { color: var(--text-primary); }
+.home-toc ul ul { margin-top: 2px; padding-left: 12px; border-left: 1px solid var(--border); font-size: 12.5px; }
+@media (min-width: 1280px) { .home-toc { display: block; } }
 
 /* 页尾：引用署名和版权 */
 .home-foot { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; line-height: 1.9; color: var(--text-muted); }

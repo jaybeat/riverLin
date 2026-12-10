@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
 import { MapInView } from '../cmap/MapInView'
 import { DS_FULL, DS_ORG } from '../cmap/example'
-import { WHY_UNDERSTAND } from '../cmap/home'
+import { useNarrow } from '../cmap/draw'
+import { WHY_UNDERSTAND, WHY_UNDERSTAND_TALL } from '../cmap/home'
 import { LayerPyramid } from '../cmap/LayerPyramid'
 import { TEMPLATE } from '../cmap/maps'
 import type { MapDef } from '../cmap/PropMap'
+import { RESEARCH_PARTS } from '../data/homeSections'
 import '../cmap/cmap.css'
 
 /*
@@ -30,19 +32,21 @@ function Cite() {
 /** 一块：问题、一段话，后面跟图和链接。aside 是放在那段话旁边的小图（窄屏上排到话的下面） */
 function Part({
   no,
-  title,
+  part,
   text,
   aside,
   children,
 }: {
   no: number
-  title: string
+  /** 小标题和锚点，取自 data/homeSections.ts，侧边目录用的是同一份 */
+  part: { id: string; title: string }
   text: ReactNode
   aside?: ReactNode
   children: ReactNode
 }) {
+  const { id, title } = part
   return (
-    <div className="home-part">
+    <div id={id} className="home-part">
       <h3>
         <span className="home-part-no">{no}</span>
         {title}
@@ -60,15 +64,13 @@ function Part({
   )
 }
 
-/**
- * 图和图下的一行提示。
- * wide：节点多、窄屏上不放大字的图，窄屏上改成左右滑动；slim：窄而高的图，宽屏上不撑满，免得字太大、图太高
- */
-function Figure({ map, caption, hint, wide, slim }: { map: MapDef; caption: string; hint: string; wide?: boolean; slim?: boolean }) {
+/** 图和图下的一行提示。wide：节点多、窄屏上不放大字的图，窄屏上改成左右滑动 */
+function Figure({ map, caption, hint, wide }: { map: MapDef; caption: string; hint: string; wide?: boolean }) {
   return (
     <>
-      <div className={`home-figure${wide ? ' home-figure-wide' : ''}${slim ? ' home-figure-slim' : ''}`}>
-        <MapInView map={map} caption={caption} />
+      <div className={wide ? 'home-figure home-figure-wide' : 'home-figure'}>
+        {/* 换了一套坐标（第一张图随屏宽换）就重新挂载，连线的动画才从头画 */}
+        <MapInView key={map.viewBox} map={map} caption={caption} />
       </div>
       <p className="welcome-hint">
         {wide && <span className="home-swipe">左右滑动看整张图；</span>}
@@ -87,6 +89,8 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export default function Research() {
+  // 第一张图有两套坐标：宽屏横排，和另外两张一样铺满图框；手机上竖排，字才够大
+  const narrow = useNarrow()
   return (
     <section id="research" className="home-section">
       <h2 className="home-title">研究</h2>
@@ -94,7 +98,7 @@ export default function Research() {
 
       <Part
         no={1}
-        title="为什么要理解，理解是什么"
+        part={RESEARCH_PARTS.why}
         text={
           <>
             AI 越强，人越需要更深、更广的理解：AI
@@ -105,8 +109,7 @@ export default function Research() {
         }
       >
         <Figure
-          slim
-          map={WHY_UNDERSTAND}
+          map={narrow ? WHY_UNDERSTAND_TALL : WHY_UNDERSTAND}
           caption="下半张图（理解是什么、不是什么）据吴金闪《概念地图学习与教学方法》第 2.1、2.2 节的正文整理；AI 这条线是我自己的判断。"
           hint="指向图中任意一条连线，读出它说的那句话"
         />
@@ -114,7 +117,7 @@ export default function Research() {
 
       <Part
         no={2}
-        title="怎样真正理解一门学科"
+        part={RESEARCH_PARTS.how}
         aside={<LayerPyramid />}
         text={
           <>
@@ -134,7 +137,7 @@ export default function Research() {
 
       <Part
         no={3}
-        title="一个例子：《数据结构》"
+        part={RESEARCH_PARTS.example}
         text="拿《数据结构》照着做了一遍，下面是这门课的三层。整门课画成了 1 张大图和 21 张小图。"
       >
         <Figure
