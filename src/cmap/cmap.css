@@ -40,40 +40,7 @@
 .wm-bands line { stroke: #e4ded3; stroke-width: 1; stroke-dasharray: 4 4; }
 .wm-bands text { fill: #a29b8f; letter-spacing: 3px; }
 
-/* 引导语右边的三层金字塔：不是概念地图，所以不用概念地图的框 */
-.welcome-layers { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 48px; align-items: center; }
-.welcome-pyramid { display: block; width: 312px; max-width: 100%; height: auto; }
-.welcome-pyramid .tier { fill: #fff; stroke: #cdc6b8; stroke-width: 1; }
-.welcome-pyramid .name { font-family: var(--font-heading); font-size: 15px; fill: var(--text-primary); letter-spacing: 1px; }
-.welcome-pyramid .note { font-size: 13px; fill: var(--text-secondary); }
-/* 右边从上到下的箭头：少而核心的，生成量大而琐碎的 */
-.welcome-pyramid .flow { stroke: var(--cmap-accent); stroke-width: 1.5; }
-.welcome-pyramid .flow-head { fill: var(--cmap-accent); }
-.welcome-pyramid .gen { font-family: var(--font-heading); font-size: 15px; font-weight: 700; fill: var(--cmap-accent); letter-spacing: 2px; }
-
-/* 四个要素 */
-.welcome-parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.welcome-part { padding: 26px 22px 24px; border-left: 1px solid var(--border); }
-.welcome-part:first-child { border-left: none; padding-left: 0; }
-.welcome-part h3 { margin: 16px 0 8px; font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--text-primary); }
-.welcome-part p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
-.welcome-glyph { display: block; height: 88px; width: auto; max-width: 100%; }
-
-@media (max-width: 560px) {
-  /* 节点多的图手机上不缩小，左右滑着看 */
-  .cmap-dense .welcome-map { overflow-x: auto; }
-  .cmap-dense .welcome-map svg { min-width: 640px; }
-}
 @media (max-width: 760px) {
   .welcome-map { padding: 18px 12px 16px; }
   .welcome-focus { font-size: 14px; }
-  .welcome-layers { grid-template-columns: 1fr; gap: 24px; }
-  .welcome-parts { grid-template-columns: repeat(2, 1fr); }
-  .welcome-part:nth-child(odd) { border-left: none; padding-left: 0; }
-  .welcome-part:nth-child(n+3) { border-top: 1px solid var(--border); }
-}
-@media (max-width: 440px) {
-  .welcome-parts { grid-template-columns: 1fr; }
-  .welcome-part { border-left: none; padding-left: 0; }
-  .welcome-part + .welcome-part { border-top: 1px solid var(--border); }
 }

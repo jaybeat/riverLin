@@ -1,14 +1,17 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { MapInView } from '../cmap/MapInView'
 import { UNDERSTANDING } from '../cmap/maps'
 import '../cmap/cmap.css'
 
 /*
  * 首页的“研究”：为什么重要、怎样才算理解、怎样构建理解，一行回答一个问题；
- * 配一张概念地图（cmap 首页的第一张）。完整的介绍在 /understanding，做成的产品在下面的“项目”里。
- * 标了 ¹ 的句子受吴金闪《概念地图学习与教学方法》启发，署名在页尾。
+ * 配一张概念地图（cmap 首页的第一张）。完整的介绍不在本站，在概念地图应用的首页：
+ * 本站原来抄过一份（/understanding），两边要手工同步，改了那边这边就过时，所以改成直接链接过去。
+ * 做成的产品在下面的“项目”里。标了 ¹ 的句子受吴金闪《概念地图学习与教学方法》启发，署名在页尾。
  */
+
+/** 概念地图应用的首页。带 #/welcome：根地址对已登录的人会进工作页 */
+const CMAP_WELCOME = 'https://cmap.riverlin.me/#/welcome'
 
 /** 引用的小标 */
 function Cite() {
@@ -43,7 +46,8 @@ export default function Research() {
         再用概念地图把联系画出来：一张大图加许多张小图，每张回答一个问题。
       </Row>
 
-      {/* 和 cmap 首屏一样，焦点问题和图下那句话居中 */}
+      {/* 和 cmap 首屏一样，焦点问题和图下那句话居中。
+          这张图是本站唯一一份抄来的：出自 cmap 仓库的 web/src/pages/welcome/maps.ts，那边改了这里要跟着改 */}
       <div className="home-figure">
         <MapInView
           map={UNDERSTANDING}
@@ -53,9 +57,9 @@ export default function Research() {
       </div>
 
       <div className="home-entries">
-        <Link className="link" to="/understanding">
-          阅读完整介绍 →
-        </Link>
+        <a className="link" href={CMAP_WELCOME} target="_blank" rel="noopener noreferrer">
+          在概念地图应用的首页读完整介绍 ↗
+        </a>
       </div>
     </section>
   )
