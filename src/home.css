@@ -30,6 +30,9 @@
 .home-part h3 { font-size: 18px; font-weight: 600; line-height: 1.5; color: var(--text-primary); }
 .home-part-no { margin-right: 10px; font-family: var(--font-mono); font-size: 14px; font-weight: 400; color: var(--text-muted); }
 .home-part-text { margin-top: 10px; font-size: 16.5px; line-height: 30px; color: var(--text-primary); }
+/* 一段话旁边放一张小图（第二块的三层金字塔）：话在左、图在右，上下居中 */
+.home-part-row { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 28px; align-items: center; margin-top: 10px; }
+.home-part-row .home-part-text { margin-top: 0; }
 .home-cite { margin-left: 1px; font-size: .7em; color: var(--cmap-accent); }
 .home-figure { margin-top: 24px; text-align: center; }
 /* 窄而高的图（第一张）：宽屏上不撑满 880px */
@@ -75,4 +78,6 @@
   .home-figure-wide { margin-left: -24px; margin-right: -24px; padding: 0 24px 4px; overflow-x: auto; }
   .home-figure-wide .welcome-map { min-width: 640px; }
   .home-swipe { display: inline; }
+  /* 小图排到那段话的下面，居中 */
+  .home-part-row { grid-template-columns: 1fr; gap: 20px; justify-items: center; }
 }

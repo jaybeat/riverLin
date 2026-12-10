@@ -2,15 +2,17 @@ import type { ReactNode } from 'react'
 import { MapInView } from '../cmap/MapInView'
 import { DS_FULL, DS_ORG } from '../cmap/example'
 import { WHY_UNDERSTAND } from '../cmap/home'
+import { LayerPyramid } from '../cmap/LayerPyramid'
 import { TEMPLATE } from '../cmap/maps'
 import type { MapDef } from '../cmap/PropMap'
 import '../cmap/cmap.css'
 
 /*
  * 首页的“研究”：人怎样才算真正理解一门学科。分三块，每块一个问题、一段话、一张概念地图：
- *   1 为什么要理解，理解是什么   2 怎样理解一门学科   3 一个例子：《数据结构》
+ *   1 为什么要理解，理解是什么   2 怎样真正理解一门学科   3 一个例子：《数据结构》
+ * 第二块的文字旁边还有一张三层金字塔（LayerPyramid）：先交代知识有哪三层，概念地图再讲三层怎么连。
  * 第二、三张图是概念地图应用首页的原图（src/cmap/maps.ts、example.ts，用 npm run sync:cmap 同步，不手改）；
- * 文字只写稳定的结论，不复述图里的细节，免得那边改了图这边的话就过时。
+ * 文字每块一两句，只写图说不了的结论和否定，不复述图里的命题：一来和图重复，二来那边改了图这边的话就过时。
  * 更细的介绍（真实的小图、概念地图的四个要素）在应用首页，末尾链接过去。
  * 做成的产品在下面的“项目”里。标了 ¹ 的句子受吴金闪《概念地图学习与教学方法》启发，署名在页尾。
  */
@@ -25,15 +27,34 @@ function Cite() {
   return <sup className="home-cite">1</sup>
 }
 
-/** 一块：问题、一段话，后面跟图和链接 */
-function Part({ no, title, text, children }: { no: number; title: string; text: ReactNode; children: ReactNode }) {
+/** 一块：问题、一段话，后面跟图和链接。aside 是放在那段话旁边的小图（窄屏上排到话的下面） */
+function Part({
+  no,
+  title,
+  text,
+  aside,
+  children,
+}: {
+  no: number
+  title: string
+  text: ReactNode
+  aside?: ReactNode
+  children: ReactNode
+}) {
   return (
     <div className="home-part">
       <h3>
         <span className="home-part-no">{no}</span>
         {title}
       </h3>
-      <p className="home-part-text">{text}</p>
+      {aside ? (
+        <div className="home-part-row">
+          <p className="home-part-text">{text}</p>
+          {aside}
+        </div>
+      ) : (
+        <p className="home-part-text">{text}</p>
+      )}
       {children}
     </div>
   )
@@ -76,11 +97,10 @@ export default function Research() {
         title="为什么要理解，理解是什么"
         text={
           <>
-            AI 能做的事越来越多，产出也越来越多；这些产出对不对、怎么用，仍要靠人判断，而判断依赖理解。所以 AI
-            越强，人越需要更深、更广的理解。理解不是收集、记录和记忆一条条知识，那是机械式学习，攒下的正是 AI
-            随时能给的；理解的外在形式是知识的组织方式，而组织方式依赖于知识之间的联系
+            AI 越强，人越需要更深、更广的理解：AI
+            的产出对不对、怎么用，仍要靠人判断。理解不是收集和记忆一条条知识，它的外在形式是知识的组织方式
             <Cite />
-            。概念地图把这些联系画出来。
+            。
           </>
         }
       >
@@ -94,12 +114,13 @@ export default function Research() {
 
       <Part
         no={2}
-        title="怎样理解一门学科"
+        title="怎样真正理解一门学科"
+        aside={<LayerPyramid />}
         text={
           <>
-            把一门学科的知识分三层组织起来：学科大图景、学科概念、事实和程序。越往上越少，却能生成下面的大部分
+            一门学科的知识联系起来之后，不再是平铺的条目，而显出三层；少量上层知识能生成大量下层知识
             <Cite />
-            ；下层又是上层的具体体现。再用概念地图把联系画出来：一张大图加许多张小图，每张回答一个问题。
+            。
           </>
         }
       >
@@ -114,7 +135,7 @@ export default function Research() {
       <Part
         no={3}
         title="一个例子：《数据结构》"
-        text="拿《数据结构》照着做了一遍：研究对象、三个基本问题和各自的方法在最上层，由它们生成逻辑结构、存储结构、算法这些概念，再往下才是具体的事实。整门课画成了 1 张大图和 21 张小图。"
+        text="拿《数据结构》照着做了一遍，下面是这门课的三层。整门课画成了 1 张大图和 21 张小图。"
       >
         <Figure
           wide
