@@ -9,10 +9,11 @@ import type { MapDef, Prop } from './PropMap';
  * 那张忠实地讲书，每条命题都有出处；这张加了我自己的一条线——AI 时代为什么更需要理解。
  * 所以每条命题旁边都写明：出自吴金闪《概念地图学习与教学方法》的哪一节，还是我自己的判断。
  *
- * 同一张图有两套坐标，概念、连接词、命题共用一份：
- * - WHY_UNDERSTAND：横排，宽屏用。和另外两张图一样铺满 880px 的图框。
- * - WHY_UNDERSTAND_TALL：竖排，手机用。窄而高，放大字号后各框仍不重叠，字能保持在 12px 左右。
- * 改命题或文字，两套都跟着变；挪位置要两套各看一遍。
+ * 只有一套坐标，手机和电脑共用。坐标是按手机上放大后的框宽（k.narrow）排的，所以挪了位置要在 375px 宽下再看一遍。
+ * 电脑上图框和另外两张图同宽，图本身限宽、在框里居中（home.css 的 .home-figure-fit），不放大到铺满。
+ *
+ * 这张图里没有“概念地图”这个概念：它不回答下面的焦点问题，只是挂在“联系”上的一个末端，
+ * 放进来图要多一行一列。工具留到首页的“项目”里讲。
  */
 
 /**
@@ -21,7 +22,7 @@ import type { MapDef, Prop } from './PropMap';
  *   后两段是全图的亮点，排成一条竖线。
  * - 中间是「理解不是什么」：机械式学习收集、记录和记忆一条一条的知识，很难学到理解。
  * - 左边一条线把两半接起来：机械式学习费力攒下的，正是 AI 随时能给的。
- * - 关于「知识之间的联系」的三件事在它那里汇合：组织方式依赖它，一条一条的知识缺少它，概念地图把它显性化。
+ * - 两条线在「知识之间的联系」汇合：组织方式依赖它，一条一条的知识缺少它。
  */
 const FOCUS_QUESTION = 'AI 能做的事越来越多，人为什么反而更需要理解？';
 
@@ -38,7 +39,6 @@ const NODES: Node[] = [
   c('org', '知识的组织方式', CORE_TERM),
   c('pieces', '一条一条的知识'),
   c('links', '知识之间的联系'),
-  c('cmap', '概念地图'),
   p('p-out', '带来越来越多的'),
   p('p-judge', '对不对、怎么用，要靠'),
   p('p-dep', '依赖于'),
@@ -46,9 +46,9 @@ const NODES: Node[] = [
   p('p-need', '依赖于', HIGHLIGHT_PHRASE),
   p('p-give', '能随时给出'),
   p('p-hard', '很难学到'),
-  p('p-rote', '收集、记录和记忆'),
+  // 在“机械式学习 → 一条一条的知识”这条斜线上；分两行，免得碰到左边那条竖线
+  p('p-rote', '收集、记录\n和记忆'),
   p('p-lack', '缺少'),
-  p('p-show', '显性化'),
 ];
 
 const PROPS: Prop[] = [
@@ -71,79 +71,37 @@ const PROPS: Prop[] = [
   { s: 'pieces', p: 'p-lack', o: 'links' }, // 书 2.2（第 29 页）：只有一条一条的知识、不考虑联系的集合；图 2.1
   // ---- 把两半接起来：我自己的判断 ----
   { s: 'ai', p: 'p-give', o: 'pieces' },
-  // ---- 工具 ----
-  { s: 'cmap', p: 'p-show', o: 'links' }, // 书 2.2（第 30 页）：使知识之间的内在联系显性化、直观化
 ];
 
-/** 把一套坐标（viewBox 里的中心点）配到节点上；retext 给个别连接词换成分行的写法 */
-function place(at: Record<string, [x: number, y: number]>, retext: Record<string, string> = {}): Item[] {
-  return NODES.map((n) => ({ ...n, text: retext[n.id] ?? n.text, x: at[n.id][0], y: at[n.id][1] }));
-}
-
-const BASE = { focus: FOCUS_QUESTION, label: FOCUS_QUESTION.replace('？', ''), props: PROPS };
-
-/**
- * 横排：五行。主线在右边一列，「概念地图」在「联系」的右边，最下面一行从左到右是
- * 一条一条的知识 —缺少→ 知识之间的联系 ←显性化— 概念地图。
- * 竖线上的连接词都靠近起点，给终点的箭头留出位置。
- */
-export const WHY_UNDERSTAND: MapDef = {
-  ...BASE,
-  viewBox: '-12 0 800 428',
-  k: { wide: 4 / 3, narrow: 4 / 3 },
-  boxes: place({
-    ai: [90, 30],
-    out: [480, 30],
-    judge: [480, 122],
-    understand: [480, 214],
-    rote: [270, 214],
-    org: [480, 306],
-    pieces: [90, 398],
-    links: [480, 398],
-    cmap: [710, 398],
-    'p-out': [280, 30],
-    'p-judge': [480, 74],
-    'p-dep': [480, 166],
-    'p-form': [480, 258],
-    'p-need': [480, 350],
-    'p-give': [90, 160],
-    'p-hard': [378, 214],
-    'p-rote': [180, 306], // “机械式学习 → 一条一条的知识”这条斜线的中点
-    'p-lack': [300, 398],
-    'p-show': [615, 398],
-  }),
+/** 坐标是 viewBox 里的中心点 */
+const AT: Record<string, [x: number, y: number]> = {
+  // 五行；主线在右边一列。上面两段行距 94，下面两段是亮点、箭头更长，行距 98
+  ai: [90, 30],
+  out: [458, 30],
+  judge: [458, 124],
+  understand: [458, 218],
+  rote: [222, 218],
+  org: [458, 316],
+  pieces: [90, 414],
+  links: [458, 414],
+  'p-out': [256, 30],
+  // 竖线上的连接词都靠近起点，给终点的箭头留出位置
+  'p-judge': [458, 72],
+  'p-dep': [458, 166],
+  'p-form': [458, 260],
+  'p-need': [458, 358],
+  'p-give': [90, 124],
+  'p-hard': [341, 218],
+  'p-rote': [156, 316], // 斜线的中点
+  'p-lack': [274, 414],
 };
 
-/**
- * 竖排：六行。「概念地图」放在「联系」正下方，整张图窄而高。
- * 坐标是按 k.narrow 下的框宽排的；斜线上的“收集、记录和记忆”分两行，免得碰到左边那条竖线。
- */
-export const WHY_UNDERSTAND_TALL: MapDef = {
-  ...BASE,
-  viewBox: '2 0 624 622',
-  k: { wide: 4 / 3, narrow: 23 / 12 },
-  boxes: place(
-    {
-      ai: [105, 30],
-      out: [510, 30],
-      judge: [510, 142],
-      understand: [510, 254],
-      rote: [240, 254],
-      org: [510, 366],
-      pieces: [105, 478],
-      links: [510, 478],
-      cmap: [510, 590],
-      'p-out': [282, 30],
-      'p-judge': [510, 78],
-      'p-dep': [510, 190],
-      'p-form': [510, 302],
-      'p-need': [510, 414],
-      'p-give': [105, 170],
-      'p-hard': [374, 254],
-      'p-rote': [183.3, 348],
-      'p-lack': [295, 478],
-      'p-show': [510, 542],
-    },
-    { 'p-rote': '收集、记录\n和记忆' },
-  ),
+export const WHY_UNDERSTAND: MapDef = {
+  focus: FOCUS_QUESTION,
+  label: FOCUS_QUESTION.replace('？', ''),
+  viewBox: '2 0 554 444',
+  // 手机上整张图缩到一半多一点，所以把字放大到 5/3；位置不变
+  k: { wide: 4 / 3, narrow: 5 / 3 },
+  boxes: NODES.map((n) => ({ ...n, x: AT[n.id][0], y: AT[n.id][1] })),
+  props: PROPS,
 };

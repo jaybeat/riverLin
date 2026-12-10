@@ -231,6 +231,47 @@ export function ProjectCard({ project }: { project: Project }) {
   )
 }
 
+/**
+ * 主线项目的一行：左边封面，右边标题、它和「研究」的关系、简介、标签。首页「项目」一行一个。
+ * 整行可点，去向和卡片一样：有介绍页的进介绍页，没有的打开站点。样子在 home.css 的 .home-project。
+ */
+export function ProjectRow({ project, id }: { project: Project; id?: string }) {
+  const navigate = useNavigate()
+  const isInternal = Boolean(project.detail)
+  const Arrow = isInternal ? ArrowUpRight : ExternalLink
+
+  const open = () => {
+    if (isInternal) navigate(`/project/${project.id}`)
+    else window.open(project.href, '_blank', 'noopener,noreferrer')
+  }
+
+  return (
+    <article
+      id={id}
+      className="home-project"
+      role="link"
+      tabIndex={0}
+      onClick={open}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') open()
+      }}
+    >
+      <div className="home-project-cover">
+        <CardCover project={project} />
+      </div>
+      <div className="home-project-body">
+        <h3>
+          {project.title}
+          <Arrow className="home-project-arrow" size={15} strokeWidth={1.5} />
+        </h3>
+        {project.research && <p className="home-project-research">{project.research}</p>}
+        <p className="home-project-desc">{project.description}</p>
+        <span className="home-project-tags">{project.tags.slice(0, 3).join(' · ')}</span>
+      </div>
+    </article>
+  )
+}
+
 /** 一个子栏：标题 + 横向滚动的项目卡片行（左右箭头点击滚动） */
 export function ProjectScrollRow({
   title,

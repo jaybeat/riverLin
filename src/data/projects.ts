@@ -130,7 +130,7 @@ export interface Project {
   href: string
   category: ProjectCategory
   featured?: boolean
-  /** 主线项目：围绕“知识的理解”做的产品，首页「项目」里直接展示 */
+  /** 主线项目：把首页「研究」的一部分做深的产品，首页「项目」里一行一个 */
   core?: boolean
   /** 重点项目：在首页「AI 实践项目」卡片行里排在最前 */
   spotlight?: boolean
@@ -138,6 +138,10 @@ export interface Project {
   student?: boolean
   /** 卡片封面图；缺省时回退到首张 screenshot，再缺省用渐变占位封面 */
   cover?: string
+  /** 主线项目专用：它和首页「研究」的关系，一句话，显示在项目那一行的标题下面 */
+  research?: string
+  /** 主线项目专用：侧边目录里用的短名；不写就用 title */
+  tocTitle?: string
   detail?: ProjectDetailData
 }
 
@@ -148,18 +152,8 @@ export const projectCategories: { key: ProjectCategory; label: string }[] = [
 ]
 
 export const projects: Project[] = [
-  // ---------- 主线项目：按“怎样构建对知识的理解”这套方法做的产品。有 detail 的先进介绍页，没有的点开直接是站点 ----------
-  {
-    id: 'ds-course',
-    title: '《数据结构：从问题到表示》',
-    description:
-      '一门完整的《数据结构》课：每章从一个要解决的问题出发，把复杂概念简化为能自己动手解决的问题。图文、视频加题目，持续更新。',
-    tags: ['图文', '视频', '题目'],
-    href: 'https://learn.riverlin.me/',
-    category: 'pedagogy',
-    core: true,
-    cover: '/images/learn/cover.webp',
-  },
+  // ---------- 主线项目：各把首页「研究」的一部分做深。首页一行一个，这里的先后就是显示的先后。
+  // 有 detail 的先进介绍页，没有的点开直接是站点 ----------
   {
     id: 'cmap',
     title: '概念地图应用',
@@ -169,6 +163,7 @@ export const projects: Project[] = [
     href: 'https://cmap.riverlin.me',
     category: 'deconstruction',
     core: true,
+    research: '研究里说联系要画出来才看得见，这是画它的工具。',
     cover: '/images/cmap/cover.webp',
     detail: {
       detailDescription:
@@ -505,6 +500,7 @@ export const projects: Project[] = [
     href: 'https://layers.riverlin.me',
     category: 'deconstruction',
     core: true,
+    research: '同样的分层和联系，用到实物系统上。',
     cover: '/images/layers/cover.webp',
     detail: {
       detailDescription:
@@ -639,6 +635,19 @@ export const projects: Project[] = [
       footnote:
         '图里的数值都是典型值，由各主题自己的模型算出，不是某一款产品的精确复制。等距绘图工具：anatomy（MIT）。',
     },
+  },
+  {
+    id: 'ds-course',
+    title: '《数据结构：从问题到表示》',
+    description:
+      '一门完整的《数据结构》课：每章从一个要解决的问题出发，把复杂概念简化为能自己动手解决的问题。图文、视频加题目，持续更新。',
+    tags: ['图文', '视频', '题目'],
+    href: 'https://learn.riverlin.me/',
+    category: 'pedagogy',
+    core: true,
+    research: '研究第三块那个例子，做成了一门完整的课。',
+    tocTitle: '《数据结构》课程',
+    cover: '/images/learn/cover.webp',
   },
   // ---------- AI 实践项目 ----------
   {

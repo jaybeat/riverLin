@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
 import { MapInView } from '../cmap/MapInView'
 import { DS_FULL, DS_ORG } from '../cmap/example'
-import { useNarrow } from '../cmap/draw'
-import { WHY_UNDERSTAND, WHY_UNDERSTAND_TALL } from '../cmap/home'
+import { WHY_UNDERSTAND } from '../cmap/home'
 import { LayerPyramid } from '../cmap/LayerPyramid'
 import { TEMPLATE } from '../cmap/maps'
 import type { MapDef } from '../cmap/PropMap'
@@ -64,13 +63,15 @@ function Part({
   )
 }
 
-/** 图和图下的一行提示。wide：节点多、窄屏上不放大字的图，窄屏上改成左右滑动 */
-function Figure({ map, caption, hint, wide }: { map: MapDef; caption: string; hint: string; wide?: boolean }) {
+/**
+ * 图和图下的一行提示。图框都一样宽。
+ * wide：节点多、窄屏上不放大字的图，窄屏上改成左右滑动；fit：画布窄的图，图本身限宽、在框里居中，不放大到铺满
+ */
+function Figure({ map, caption, hint, wide, fit }: { map: MapDef; caption: string; hint: string; wide?: boolean; fit?: boolean }) {
   return (
     <>
-      <div className={wide ? 'home-figure home-figure-wide' : 'home-figure'}>
-        {/* 换了一套坐标（第一张图随屏宽换）就重新挂载，连线的动画才从头画 */}
-        <MapInView key={map.viewBox} map={map} caption={caption} />
+      <div className={`home-figure${wide ? ' home-figure-wide' : ''}${fit ? ' home-figure-fit' : ''}`}>
+        <MapInView map={map} caption={caption} />
       </div>
       <p className="welcome-hint">
         {wide && <span className="home-swipe">左右滑动看整张图；</span>}
@@ -89,12 +90,10 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export default function Research() {
-  // 第一张图有两套坐标：宽屏横排，和另外两张一样铺满图框；手机上竖排，字才够大
-  const narrow = useNarrow()
   return (
     <section id="research" className="home-section">
       <h2 className="home-title">研究</h2>
-      <p className="home-lead">人怎样才算真正理解一门学科？分三步回答。</p>
+      <p className="home-lead">分三步回答：为什么更需要理解，怎样真正理解一门学科，再看一个例子。</p>
 
       <Part
         no={1}
@@ -109,9 +108,10 @@ export default function Research() {
         }
       >
         <Figure
-          map={narrow ? WHY_UNDERSTAND_TALL : WHY_UNDERSTAND}
+          fit
+          map={WHY_UNDERSTAND}
           caption="下半张图（理解是什么、不是什么）据吴金闪《概念地图学习与教学方法》第 2.1、2.2 节的正文整理；AI 这条线是我自己的判断。"
-          hint="指向图中任意一条连线，读出它说的那句话"
+          hint="这是一张概念地图：指向任意一条连线，读出它说的那句话"
         />
       </Part>
 
